@@ -4,6 +4,89 @@ description: "Product updates and announcements"
 rss: true
 ---
 
+<Update label="December 3, 2026" description="Studio">
+
+## Shows
+
+**New features**
+- Opened the hosted **Lamp Oil** sample show in read-only mode so you always see the latest version without duplicating it into your project. Use **Make a copy** in the header to create an editable copy at your current spot.
+- Scoped the **Bible** sidebar by episode, with a menu to switch episodes or view **All entries** and live entry counts. Opening a linked entry from another episode keeps it visible with an episode indicator.
+
+**Improvements**
+- Added finalized location background images for all three Lamp Oil locations and re-rendered Scene 1 and Scene 3 takes for consistent lighting and sets across shots.
+
+</Update>
+
+<Update label="December 2, 2026" description="Studio">
+
+## Studio
+
+**New features**
+- Added clipboard paste (`⌘V` / `Ctrl+V`) for copied images, video clips, and audio files across **Canvas** (fills the selected empty Media node or creates a new one), **Image** (adds a reference), **Video** (fills the active start frame, end frame, reference, clip, or audio slot), **Library Create** (adds a reference), **Adapts** (sets the source), and **New Show** setup (sets the character sheet). Listed in the `?` shortcuts sheet.
+- Clicking a reference thumbnail in **Image**, **Library Create**, or the **Canvas** inspector now opens a full-size preview, and reference uploads display a thumbnail preview with upload percentage directly on the chip.
+
+**Bug fixes**
+- Moved reference removal from clicking the whole thumbnail to a dedicated corner `×` button (shown on hover, keyboard focus, and touch screens) so viewing a reference no longer removes it.
+
+## Shows
+
+**New features**
+- Added a two-click **Delete** action (`Delete` then `Delete show`) on hosted show cards under **Your shows**.
+
+**Improvements**
+- Expanded the hosted **Lamp Oil** sample show with Scene 1 (Cliff Path, rendered with dialogue and clips) and Scene 2 (Stair, draft keyframes ready to approve and animate), bringing the sample cut to 10 clips (45 seconds).
+
+</Update>
+
+<Update label="November 30, 2026" description="Studio">
+
+## Studio
+
+**New features**
+- Added automatic video poster thumbnails for generated and uploaded videos across the Video feed, viewer, Canvas node cards, and Shows shot strip so a frame displays immediately before playback loads.
+
+## Studio MCP
+
+**New features**
+- Added `vinci.upload_start` and `vinci.upload_complete` on the hosted [Studio MCP](/agents) so connected agents can upload local images or videos and pass them as start frames or inputs.
+
+</Update>
+
+<Update label="November 27, 2026" description="Studio">
+
+## Studio MCP
+
+**New features**
+- Added `vinci.workflow_run` on the hosted [Studio MCP](/agents) to run Canvas node graphs and skills directly, and extended `vinci.cost_estimate` to price workflows before running.
+- Added poster-frame image previews for video outputs returned by `vinci.jobs_get`.
+
+**Improvements**
+- Switched hosted `/mcp` wait handling to async polling so more concurrent `vinci.jobs_get` waits run in parallel without blocking.
+
+</Update>
+
+<Update label="November 26, 2026" description="Studio">
+
+## Shows
+
+**New features**
+- Added Vinci-billed **Vinci Video Pro reference** (Seedance 2.5 reference-to-video) so Auto routes reference video shots without requiring a separate provider key.
+
+**Bug fixes**
+- Changing a character's voice in the Bible no longer marks silent video takes as stale; only dialogue takes are affected.
+- Improved ElevenLabs unavailable-voice errors to name the affected character and voice entry instead of returning a raw HTTP 404.
+
+## Studio
+
+**Improvements**
+- Reused a single MCP session per sign-in provider submission (Higgsfield, Magnific) to reduce start latency.
+- Updated generation progress estimates to use the median of the last 20 finished runs with provider-specific defaults.
+
+**Bug fixes**
+- Sent all 4 requests of an Image batch in parallel on click instead of sequentially so all cards start immediately.
+
+</Update>
+
 <Update label="August 14, 2025" description="v0.3.0">
 
 ## Multi-Image Generator
