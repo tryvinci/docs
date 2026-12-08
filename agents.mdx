@@ -79,7 +79,28 @@ The Vinci Studio is an MCP server, so an agent can use it for you. You can say "
 - **Projects.** Without a `project_id`, a run goes to your default project, **My work**.
 - **Refused calls.** When a call cannot run (not enough credits, a price above `max_credits`, a model you cannot use), the tool result has `isError: true` and one sentence that tells the agent what to change. Nothing starts and nothing is charged.
 - **Your own start image.** The agent calls `vinci.upload_start`, runs the `curl` command it returns, then calls `vinci.upload_complete`. Images and videos only. The file goes to your Studio library.
-- **Not in this version:** uploads from a link, and Shows runs.
+- **Not in this version:** uploads from a link.
+
+## Shows
+
+Your agent can also make and change your Shows (see [From a script to an anime episode](/learn/anime-episode-from-a-script)): it writes the bible and the storyboard, stages shots in 3D, renders keyframes and videos, approves takes, and builds and exports the cut. Each answer has a `studio_url` that opens that show, shot, bible entry or cut in your Studio, so you can look at the result and change it by hand. The link names the show's project, so it opens in the right one.
+
+| Tool | What it does | Credits |
+| --- | --- | --- |
+| `vinci.olf_shows` | Lists your shows, last changed first, with a Studio link for each. | 0 |
+| `vinci.olf_new` | Makes a show: `title`, `medium` (the look), `aspect`, a first `character` (with an image asset as its sheet) and an episode `script`. `sample: true` copies the Lamp Oil sample. | 0 |
+| `vinci.olf_project` | Reads a show: its bible, episodes, scenes, shots, takes and issues. | 0 |
+| `vinci.olf_validate` | Lists the errors and warnings to fix before a render. | 0 |
+| `vinci.olf_resolve` | Reads one shot: cast, place, camera, prompts, the price of each render kind, and its takes with previews. | 0 |
+| `vinci.olf_status` | Lists the takes of a show or a shot: kind, status, stale. | 0 |
+| `vinci.olf_render` | Renders a shot: `keyframe`, `video` or `audio` (dialogue, on your own ElevenLabs key). `dry_run` gives the price. A paid render needs `max_credits`. | The plan's price |
+| `vinci.olf_bible` | Adds a character, changes a bible entry, adds a sheet or a reference image (an image asset from your Studio), sets a voice, or edits the entry's YAML. | 0 |
+| `vinci.olf_storyboard` | Adds an episode, a scene or a shot, changes a shot (description, length, camera), sets a scene's cast, applies camerawork, or adds a script. | 0 |
+| `vinci.olf_stage` | The 3D Stage: the agent gets the Stage prompt, answers it with the scene, and saves it as a try. When you agree on the scene, the agent renders its start frame, uploads it, and uses the try as the shot's keyframe layout (`action: use`). No browser is needed. | 0 |
+| `vinci.olf_review` | Approves or rejects a take. An approved take becomes the shot's pick. | 0 |
+| `vinci.olf_cut` | Builds the episode's cut from the approved takes, changes a clip, and exports the cut as a video with download links. | 0 |
+
+A show's `path` is `show:<id>` (or send `show_id`). The local open source Studio has `vinci.olf_validate`, `vinci.olf_resolve`, `vinci.olf_status` and `vinci.olf_render` with the same arguments, where `path` is the show folder.
 
 ## Credits
 
@@ -94,6 +115,8 @@ The Vinci Studio is an MCP server, so an agent can use it for you. You can say "
 - "What does a 5-second 16:9 clip on the default video model cost? Do not start it."
 - "Make a still of a ceramic mug on a wooden table, 1:1, at most 10 credits. Then animate it with a slow push-in."
 - "Upload ./product.png to Vinci and make a 5-second clip from it with a slow orbit."
+- "Make a Vinci show called Night Ferry in 2D anime with Ada, a ferry pilot in a red coat. Write a two-scene episode at the pier, render keyframes for each shot at most 20 credits, and give me the Studio link to the storyboard."
+- "In my show Night Ferry, approve the best keyframe of each shot, build the cut and export it."
 
 ## Local open source Studio
 

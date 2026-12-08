@@ -6,12 +6,20 @@ rss: true
 
 <Update label="December 8, 2026" description="Studio">
 
+## Agents (MCP)
+
+**New features**
+- Your agent can now make and change your **Shows** on the Vinci MCP server (`https://app.tryvinci.com/mcp`), in Claude Code, claude.ai or any MCP client. It can make a show, write the bible and the storyboard, stage shots in the 3D **Stage** and use a staged try as the keyframe layout (no browser needed), render keyframes and videos on your Vinci credits (it shows the price first and spends only up to the limit you set) and dialogue on your own ElevenLabs account, approve takes, build the **Cut** and export it. Each answer has a link that opens that show, shot, bible entry or cut in your Studio, so you can see the result and change it by hand. See [Agents (MCP)](/agents).
+
 ## Shows
 
 **New features**
 - Added a step-by-step guide to **Shows**. A small card and a ring point at the next control and teach the whole path, from **New show** to an exported cut: set up the show, learn the bible and the character sheet, open a shot, stage it in 3D, draw a keyframe, approve it, render and approve the video, then build the **Cut** and export. Tips on the way show what experts do, like drawing several keyframes to compare. The page around the next control goes dark, so the step is easy to see. The guide reads the show, so it shows the right step after a reload or a detour. Click **Skip guide** to close it, and **Guide** on the Shows screen to see it again.
 
 **Improvements**
+- **Stage** now shows who is who. Each pin in the 3D view has a name tag over its head while you look around or play the move (the pin frame and pin video sent to a model stay free of text). A cast legend shows each person's character sheet, pin stripes, name and slot, on the Stage and next to the **Keyframe layout**. The Bible page of a character shows the stripes of their pin, which stay the same in the whole show.
+- **Shot camera** has a live preview of the camera move. It plays your **Move**, **Direction**, **Amount** and **Ease** at once, even before you stage the shot in 3D. With reduced motion turned on, it shows a still frame with arrows from the start to the end of the move. The same preview is on each camerawork page of the Bible.
+- Click **Browse presets** next to **Move preset** to pick a preset by its look. Each card plays its move when you point at it, says what it is for, and shows if the engine moves it for $0 or a model renders it. **None** clears the preset.
 - A shot you staged in 3D now shows its 3D layout on the shot page and on its storyboard card until it has a keyframe, instead of the flat 2D pills.
 - **Stage** is simpler, and your own agent builds the 3D scene. An empty stage shows two steps: click **Copy prompt for your agent** (one click: the prompt comes from the shot, and notes are optional), paste it in Claude Code, ChatGPT or any chat, then drop the HTML file it makes on the stage (or paste it anywhere, or click to choose it). Open the file first to see the scene in 3D. Vinci reads only the scene description inside the file and shows the try at once. The **Run with** model menu is gone.
 - With a try on the stage, the right column has one main button, **Use as keyframe layout**. The build steps wait behind **+ New try**, and the camera fields and the tools (**Compare tries**, **Edit positions**, **Motion**, **Background people**, **Scene room**) show from the first try. A warning on a try has **Copy fix prompt**: it copies a prompt that asks your agent to fix just that. On the read-only sample, the stage shows the scene and a **Make a copy** card instead of controls you cannot use.
