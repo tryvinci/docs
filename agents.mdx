@@ -94,8 +94,8 @@ Your agent can also make and change your Shows (see [From a script to an anime e
 | `vinci.olf_resolve` | Reads one shot: cast, place, camera, prompts, the price of each render kind, and its takes with previews. | 0 |
 | `vinci.olf_status` | Lists the takes of a show or a shot: kind, status, stale. | 0 |
 | `vinci.olf_render` | Renders a shot: `keyframe`, `video` or `audio` (dialogue, on your own ElevenLabs key). `dry_run` gives the price. A paid render needs `max_credits`. | The plan's price |
-| `vinci.olf_bible` | Adds a character, changes a bible entry, adds a sheet or a reference image (an image asset from your Studio), sets a voice, or edits the entry's YAML. | 0 |
-| `vinci.olf_storyboard` | Adds an episode, a scene or a shot, changes a shot (description, length, camera), sets a scene's cast, applies camerawork, or adds a script. | 0 |
+| `vinci.olf_bible` | Adds a character, a location or a prop (with an optional reference image), changes a bible entry, adds a sheet or a reference image (an image asset from your Studio), sets a voice, or edits the entry's YAML. | 0 |
+| `vinci.olf_storyboard` | Adds an episode, a scene or a shot, changes a shot (description, length, camera), sets a scene's cast, sets one shot's own cast, props and dialogue, deletes an episode, a scene or a shot, applies camerawork, or adds a script. | 0 |
 | `vinci.olf_stage` | The 3D Stage: the agent gets the Stage prompt, answers it with the scene, and saves it as a try. When you agree on the scene, the agent renders its start frame, uploads it, and uses the try as the shot's keyframe layout (`action: use`). No browser is needed. | 0 |
 | `vinci.olf_review` | Approves or rejects a take. An approved take becomes the shot's pick. | 0 |
 | `vinci.olf_cut` | Builds the episode's cut from the approved takes, changes a clip, and exports the cut as a video with download links. | 0 |
