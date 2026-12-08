@@ -37,7 +37,7 @@ And this is the process on app.tryvinci.com, with the sample show:
 
 - A Vinci account on [app.tryvinci.com](https://app.tryvinci.com), or the free and open source Vinci studio on your computer
 - A show with a shot that has people in it. The sample show *Lamp Oil* has several. This guide uses sh010 of the lamp room scene.
-- To build tries with a model: nothing more. On app.tryvinci.com the scene lab's text model is free for now. To use your own agent (for example Claude Code) instead, you only copy and paste.
+- To build tries: your own agent, for example Claude Code, ChatGPT or any chat. You copy a prompt to it and paste its answer back. This costs nothing on Vinci.
 - For the render only: on app.tryvinci.com, a Higgsfield or Magnific sign-in with credits ([Your own accounts](/learn/your-own-accounts)). In the studio on your computer, a Wavespeed key and live spend turned on also work.
 
 ## Steps
@@ -53,14 +53,14 @@ And this is the process on app.tryvinci.com, with the sample show:
     Click **Stage**. The scene lab shows the room in grey clay and each person as a pin in their character's stripes, seen through the shot's own lens (here 24mm). Click **Play** to see the move, and **Free view** to turn around the set. The **Pin** menu changes the pin shape. Under **Shot camera** you set the lens, the move (or a move preset), its **Direction**, and **Render**. The lab plays the move, and the pin video records it: `push_in`, `pull_out`, `dolly`, `pan`, `tilt`, `truck`, `crane` and `orbit` move in 3D. `handheld` and `shake` stay still in the lab and in the pin video, and a warning says so. The 3D view and the checks change when you edit the camera.
   </Step>
   <Step title="Make a new try">
-    Describe what should change in **What should the scene be?**, for example "Tomas takes one step toward the lamp as he answers her." Then pick how to build it in **Run with**:
-    - A model: click **New try**. The model answers with a scene description, and Vinci builds it in 3D. **Start from try N** is on by default: the new try changes the selected try. Clear it to build from nothing.
-    - **Your agent · copy prompt**: click **Copy prompt** and paste it in your own agent, for example Claude Code. Paste its answer (a JSON scene description) in the box that opens, and click **Save as a try**. This costs nothing on Vinci.
+    Click **+ New try** under **Use as keyframe layout**. On a shot with no tries yet, the empty stage already shows these steps.
+    1. Click **Copy prompt for your agent** and paste it in your own agent, for example Claude Code, ChatGPT or any chat. The prompt comes from the shot, so notes are optional. To ask for a change, open **Add notes**, for example "Tomas takes one step toward the lamp as he answers her." **Start from try N** is on by default: the new try changes the selected try. Clear it to build from nothing.
+    2. The agent makes one HTML file. Open it in your browser to see the scene in 3D. Then drop the file on **Drop the HTML file here**, paste it anywhere on the page (⌘V), or click the box to choose it.
 
-    Each answer is a new try. The first shot of a scene with no room also builds the room.
+    Vinci reads only the scene description inside the file (a JSON block in a `vinci-scene` tag), builds the try in 3D itself, and saves it at once: no code from the file runs. Each answer is a new try. The first shot of a scene with no room also builds the room.
   </Step>
   <Step title="Check and compare the tries">
-    Every try is checked when it is saved. A warning shows under the tries, for example when a person is outside the frame, stands inside a set piece, floats, is hidden behind a piece, makes a jump cut with the shot before, or moves less than 1 m (a video model may show a move that small at half its size, or not at all). Fix it with another try, or with **Edit by hand · $0**. There, a floor plan seen from above lets you drag each person, their end mark and the camera, in metres. Click **Compare tries** to see two tries side by side.
+    Every try is checked when it is saved. A warning shows under the tries, for example when a person is outside the frame, stands inside a set piece, floats, is hidden behind a piece, makes a jump cut with the shot before, or moves less than 1 m (a video model may show a move that small at half its size, or not at all). Click **Copy fix prompt** in the warning box: it copies a prompt that asks your agent to fix only those problems. Drop the new file it makes. You can also fix it with **Edit positions** ($0). There, a floor plan seen from above lets you drag each person, their end mark and the camera, in metres. Click **Compare tries** to see two tries side by side.
   </Step>
   <Step title="Use the try">
     Click **Use as keyframe layout and pin video**. The try's start frame becomes the shot's keyframe layout, and its places become the shot's pills. With **Render** on `reference`, Vinci also records the try's move as the pin video: the shot camera, 24 frames per second, as long as the shot. The try's camera also sets the shot's framing and angle: they show as "measured from try N" and you change them in the stage. A keyframe drawn before becomes stale, because its layout changed. If you change the shot camera or the shot's length after **Use**, a warning says that the pin video is out of date: click **Use** again to record it again.
@@ -75,7 +75,7 @@ And this is the process on app.tryvinci.com, with the sample show:
 
 ## What it costs
 
-Building tries costs nothing with your own agent, and nothing on app.tryvinci.com while the scene lab's model is free. A new keyframe and the video render cost money, and each shows its price before it runs. If you keep the old keyframe, only the render costs money.
+Building tries costs nothing on Vinci: your own agent builds them. A new keyframe and the video render cost money, and each shows its price before it runs. If you keep the old keyframe, only the render costs money.
 
 A reference render is a 480p draft. On Wavespeed and Magnific, Seedance 2.5 bills the clip's seconds plus the pin video's seconds, at a lower rate for the pin video; Higgsfield bills only the clip's seconds. The pin video is as long as the shot. The prices the menu shows for a 6-second shot in November 2026:
 
@@ -93,7 +93,7 @@ On a Higgsfield or Magnific sign-in, Vinci asks the provider for its own price b
 - **Words win less than you think.** The model follows the pin video for places and the camera. Use the shot's description for what the pin video cannot show: the action of the hands, the expressions, the props.
 - **Make a move two steps (1.2 m) or more.** A pin has no legs, so the prompt names each move of the try for the model. A move under 1 m often shows at half its size or not at all, and a shot where the camera is still and nobody moves can come back stiff. A short move does not have to fill the whole shot: in **Motion**, give it a start and an end time (`start_t`, `end_t`), so the person walks at a natural speed and not in slow motion.
 - **Use a try only when it has no warnings.** A person outside the frame in the pin video is outside the frame in the clip.
-- **Fix a refused answer, or copy the prompt.** If saving refuses a model's answer, it opens in **Paste an answer** with the reason: fix it and click **Save as a try**. If the answer is cut off, the same prompt in your own agent usually gives a good answer.
+- **Fix a refused answer.** If saving refuses an answer, the reason shows under the steps, for example a slot that names no one or an HTML file with no `vinci-scene` tag. Tell your agent the reason, and drop its new file.
 
 ## Related
 
