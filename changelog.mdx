@@ -6,6 +6,16 @@ rss: true
 
 <Update label="December 9, 2026" description="Studio">
 
+## Agents (MCP)
+
+**New features**
+- Added `keep_room` to `vinci.olf_stage` so agents can promote a saved scene room try (`room_try`) or edited set `pieces` to a new room version directly over MCP.
+
+**Bug fixes**
+- `vinci.olf_render` with `dry_run: true` now refuses shots using `camera.render: engine` with actionable guidance instead of returning a misleading 0-credit plan that fails on render.
+- `vinci.olf_stage` `save` now returns the saved shot try's staging `issues` immediately (and hints `keep_room` on scene targets instead of the shot-only `use` hint), and `check` now defaults an omitted `room` to the scene's newest room version.
+- `vinci.olf_validate` now reports staging warnings only on each shot's active try (used or latest) instead of permanently warning on superseded older tries.
+
 ## Shows
 
 **Bug fixes**
