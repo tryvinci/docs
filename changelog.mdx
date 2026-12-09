@@ -19,6 +19,7 @@ rss: true
 ## Shows
 
 **Bug fixes**
+- Fixed all 4 3D **Stage** warnings in the **Lamp Oil** sample show (`e01/s01` cliff path flattened to a ground plane in room v2, `e01/s01/sh030` Try 5 framed cleanly inside action-safe bounds, and `e01/s03/sh010` Try 3 staged with a full two-step walk) so the sample opens with `0` warnings and `0` stale takes.
 - Fixed mobile and narrow-screen layout across **Shows**: the 3D **Stage** and **New show** wizard now stack cleanly without horizontal overflow, the top header no longer collides with Studio controls, and a compact section bar with an episode and bible entry switcher keeps navigation and the step-by-step guide working on mobile.
 - Fixed 3D **Stage** character name tags overlapping the top-left camera/pin toolbar in close-up framing, added a dark pill scrim behind the **3D layout: no keyframe yet** label, moved push/pull corner arrows clear of the preset floor-plan inset, showed hosted **Local only** guidance on touch devices, labeled all shot/cut `<select>` controls for screen readers, removed an internal tracking ID from the pin-shape tooltip, and cleared transient action notices when navigating between views.
 - In the hosted Studio, **Browse presets** now marks an engine move as **Local only** instead of **$0 engine**. The hosted Studio cannot render engine moves yet; point at the badge to see how to render the shot with a model. The local Studio still shows **$0 engine**.
