@@ -8,6 +8,9 @@ rss: true
 
 ## Shows
 
+**New features**
+- In the local open source Studio, the director view (a preview, off by default) has notes beside the viewer, on a shot and on the full cut. Cite the frame on screen with **Cite this frame** or the `C` key, or press the paused picture to pin a point. Each citation is a numbered chip in your note; press it later to go back to its frame. Your agent answers in the same thread. From a thread's **⋯** menu, **Settle** it when it is done (**Reopen** brings it back) or **Hide marks**. An unsent note stays when you look at another shot.
+
 **Improvements**
 - The **Cut** viewer has new controls. Click the picture to play or pause. **−1f** and **+1f** step one frame and pause, and the paused clock shows the frame number. With the viewer focused, Space plays, ← and → step one frame (Shift: one second), and Home and End go to the start and the end.
 - Drag on the time ruler or the Video track to scrub, with a mouse, touch or a pen. A tap on a clip still selects it.
@@ -17,11 +20,19 @@ rss: true
 **Bug fixes**
 - When the viewer is paused, the picture is always the frame at the playhead. Before, one frame step or a short scrub could move the playhead and leave the old picture.
 - When a clip in the cut is longer than its video file, playback holds the last picture. Before, the video started again many times a second.
+- On a phone, a long list of shows no longer pushes the search field over the title and **New show**.
+- When a cut does not load, the **Cut** page says why and has **Try again**. Before, it said "Loading the cut…" with no end.
+- A name or a line in a show that starts with `:` or `?` no longer makes its file unreadable.
+- When you go from one show to another, the page says **Opening the show…** until the new show is ready. Before, the previous show stayed on screen and you could change it by mistake.
 
 ## Agents (MCP)
 
 **New features**
-- In the local open source Studio, your agent can look at a take and point at a place in it. `vinci.olf_frame` gives it one frame. `vinci.olf_annotate` puts numbered boxes and arrows with short labels on a frame, or on a part of a video, and returns the marked frame. Both are free, and a mark never changes a take, its approval or the cut.
+- In the local open source Studio, your agent can look at a take and point at a place in it. `vinci.olf_frame` gives it one frame, with the marks on it. `vinci.olf_annotate` puts numbered boxes and arrows with short labels on a frame, or on a part of a video, and returns the marked frame. The marks go in a review thread: a new one, or the thread that you name with `thread`.
+- Review threads keep your notes and your agent's answers with the show: each thread is a file in the show folder, so it moves with the folder and goes into a `.volf` package. `vinci.olf_threads` reads them, with a warning when a cited take is gone or has another file. `vinci.olf_reply` answers in a thread with text. All three are free, and a thread never changes a take, its approval or the cut. Agent notes made before this change are not carried over.
+
+**Improvements**
+- When a take becomes approved, its take file now records the time (`approved_at`), so your agent and every browser can see which takes came after the decision.
 
 ## Studio
 
@@ -31,6 +42,7 @@ rss: true
 
 **Bug fixes**
 - A Studio link with a page in it (for example a link to a show) keeps its place when you reload. Before, a reload could open the home page.
+- On a phone, the second row of the Canvas top bar no longer covers the page tabs, and the empty map no longer covers **Choose your first node**.
 
 </Update>
 
