@@ -4,6 +4,48 @@ description: "Product updates and announcements"
 rss: true
 ---
 
+<Update label="December 22, 2026" description="Studio">
+
+## Shows
+
+**Improvements**
+- The **Cut** viewer has new controls. Click the picture to play or pause. **−1f** and **+1f** step one frame and pause, and the paused clock shows the frame number. With the viewer focused, Space plays, ← and → step one frame (Shift: one second), and Home and End go to the start and the end.
+- Drag on the time ruler or the Video track to scrub, with a mouse, touch or a pen. A tap on a clip still selects it.
+- A clip whose file is missing says **No file for v2** and is not loaded. A clip that does not load says **Could not load v2** and has **Try again**.
+- On a touch screen, the viewer's buttons are at least 44 px. On a phone, clips too narrow for a label hide it, and the frame number is hidden so the controls stay on one row.
+
+**Bug fixes**
+- When the viewer is paused, the picture is always the frame at the playhead. Before, one frame step or a short scrub could move the playhead and leave the old picture.
+- When a clip in the cut is longer than its video file, playback holds the last picture. Before, the video started again many times a second.
+
+## Agents (MCP)
+
+**New features**
+- In the local open source Studio, your agent can look at a take and point at a place in it. `vinci.olf_frame` gives it one frame. `vinci.olf_annotate` puts numbered boxes and arrows with short labels on a frame, or on a part of a video, and returns the marked frame. Both are free, and a mark never changes a take, its approval or the cut.
+
+## Studio
+
+**Improvements**
+- The Studio now has the liquid glass look of the Shows director, in the dark and the light theme: pill buttons and tabs in glass, glass panels and menus over one dark (or frosted light) backdrop, and picture cards with no frame. Menus and the prompt bar blur what is under them, and system settings for reduced transparency, more contrast and reduced motion are respected.
+- Keyboard focus shows a solid teal ring on buttons, links and folding rows in both themes (Paper and Graphite). In lists that clip, such as the take strip and the rail menus, the ring is inside the item.
+
+**Bug fixes**
+- A Studio link with a page in it (for example a link to a show) keeps its place when you reload. Before, a reload could open the home page.
+
+</Update>
+
+<Update label="December 21, 2026" description="Studio">
+
+## Studio
+
+**Improvements**
+- The bottom of the left rail now has one **Settings** button (a gear) in place of the Skills, Find, Cost report and Connect buttons, the Dark/Light switch and the account menu. The Settings page has these sections: **General**, **Connect**, **Agents**, **Skills**, **Cost report**, **Appearance** and **Account**. On a phone, the section list shows first, and a section opens full width with a back control.
+- **Appearance** sets the light or dark theme. **Agents** has the setup to connect Claude Code, claude.ai or Cursor. **Account** shows who is signed in and the links for Credits and Sign out.
+- **Find** is now a search icon in the top bar, left of **All tools**. Supercomputer, 3D and Collab stay in **All tools** and Ctrl+K.
+- Old links (for example `#keys` or `#cost`) still work: they open Settings at that section.
+
+</Update>
+
 <Update label="December 9, 2026" description="Studio">
 
 ## Agents (MCP)

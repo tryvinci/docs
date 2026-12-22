@@ -100,7 +100,7 @@ Your agent can also make and change your Shows (see [From a script to an anime e
 | `vinci.olf_review` | Approves or rejects a take. An approved take becomes the shot's pick. | 0 |
 | `vinci.olf_cut` | Builds the episode's cut from the approved takes, changes a clip, and exports the cut as a video with download links. | 0 |
 
-A show's `path` is `show:<id>` (or send `show_id`). The local open source Studio has `vinci.olf_validate`, `vinci.olf_resolve`, `vinci.olf_status` and `vinci.olf_render` with the same arguments, where `path` is the show folder.
+A show's `path` is `show:<id>` (or send `show_id`). The local open source Studio has `vinci.olf_validate`, `vinci.olf_resolve`, `vinci.olf_status` and `vinci.olf_render` with the same arguments, where `path` is the show folder. It also has `vinci.olf_frame` (the agent looks at one frame of a take) and `vinci.olf_annotate` (the agent puts numbered boxes and arrows on it). Both are free and change nothing in the show.
 
 ## Credits
 
