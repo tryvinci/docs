@@ -12,7 +12,15 @@ rss: true
 - Install the local open source Studio as an app: no terminal, no Python and no Node. Download the Mac app (Apple silicon, macOS 13 or newer) or the Windows app (64-bit, Windows 10 or 11) from the [releases on GitHub](https://github.com/tryvinci/vinci/releases). Shows and **Direct** are in it. Open **Settings**, then **Connect**, and add your own provider key or sign in: the provider bills you, and the price is on the button before each run. Your work and keys stay on your computer. These first apps have no signature, so macOS and Windows warn you at the first start: the release page says what to do.
 - Connect Claude Code or Cursor to the app: **Settings**, then **Agents**, has the command to copy.
 
-**Bug fixes**
+**Bug fixes in version 0.2.1**
+- **Connect** checks a new Wavespeed or ElevenLabs key before it saves it. A wrong key now gives an error, and your old key stays. Before, it said "Wavespeed is on."
+- The Mac and Windows apps keep your **Library** characters, your theme and your other settings when you close them. Before, each start was empty. What you saved in version 0.2.0 does not come back.
+- Safer `vinci studio`: a website that you have open cannot reach the Studio on your computer by a trick with its address. The Mac and Windows apps did not have this fault. If you open the Studio by a name of your own (for example a Tailscale name), set `VINCI_ALLOWED_HOSTS` to that name.
+- **Try again** does not pay two times for one result. If Vinci stops, or the connection breaks, after the provider took your job, the next try goes on with that job. If Vinci cannot tell, it says so before you pay again. Finding a job whose answer was lost works with Wavespeed.
+
+If you have the Mac or Windows app, install version 0.2.1 over it. Your work and keys stay.
+
+**Bug fixes in version 0.2.0**
 - **Open the sample show** works in an installed Studio. Before, it opened only from the source code.
 - **Captions burn** and **Podcast to shorts** work with each FFmpeg. Before, they failed on a Mac.
 
