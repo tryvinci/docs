@@ -6,6 +6,16 @@ rss: true
 
 <Update label="December 24, 2026" description="Studio">
 
+## Open source Studio
+
+**New features**
+- Install the local open source Studio as an app: no terminal, no Python and no Node. Download the Mac app (Apple silicon, macOS 13 or newer) or the Windows app (64-bit, Windows 10 or 11) from the [releases on GitHub](https://github.com/tryvinci/vinci/releases). Shows and **Direct** are in it. Open **Settings**, then **Connect**, and add your own provider key or sign in: the provider bills you, and the price is on the button before each run. Your work and keys stay on your computer. These first apps have no signature, so macOS and Windows warn you at the first start: the release page says what to do.
+- Connect Claude Code or Cursor to the app: **Settings**, then **Agents**, has the command to copy.
+
+**Bug fixes**
+- **Open the sample show** works in an installed Studio. Before, it opened only from the source code.
+- **Captions burn** and **Podcast to shorts** work with each FFmpeg. Before, they failed on a Mac.
+
 ## Shows
 
 **Bug fixes**
@@ -19,8 +29,8 @@ rss: true
 
 **New features**
 - Review an episode in the director view of the local open source Studio (it is not on app.tryvinci.com): open a show and choose **Direct**, the first section. See every shot as a card, play its takes, approve one, and play the full cut. Notes, **Activity** and your own agent are in the local open source Studio. A show still opens on its Storyboard.
-- Take back an approval in the director view: choose **Withdraw approval** in the **⋯** menu of a shot. The take is a draft again.
-- Change the color and light of one clip, and see it at once. On the **Cut** page, select a clip and press the button under **Color and light**; in the director view, open the **⋯** menu. Move **Warmth**, **Brightness**, **Contrast** and **Saturation**, or start from a look: Golden hour, Cold dusk, Noir or Faded. Hold **Compare** to see the clip as it was. **Use it** saves the change, and **Undo** takes it back. It is free, the exported film shows it, and the take does not change.
+- Take back an approval in the director view of the local open source Studio: choose **Withdraw approval** in the **⋯** menu of a shot. The take is a draft again.
+- Change the color and light of one clip, and see it at once. On the **Cut** page, select a clip and press the button under **Color and light**; in the director view of the local open source Studio, open the **⋯** menu. Move **Warmth**, **Brightness**, **Contrast** and **Saturation**, or start from a look: Golden hour, Cold dusk, Noir or Faded. Hold **Compare** to see the clip as it was. **Use it** saves the change, and **Undo** takes it back. It is free, the exported film shows it, and the take does not change.
 - See the notes of all your shows in one place. In the director view of the local open source Studio, the **Activity** panel lists every note: the ones that need you, the ones an agent works on, the ones that are done, and the settled ones. Press a note to go to its shot, also in another show. Search the notes, choose one show or episode, and settle, rename or delete a note from its **⋯** menu. The panel stays open until you close it, and the **Activity** button at the top brings it back. On a phone it fills the screen.
 - Read a note on a page of its own, with all its videos. In the director view of the local open source Studio, one note and its agents can work on many shots. Press such a note in **Activity**, or choose **Open on its own page** in the **⋯** menu of a note. **Unapproved takes** beside the conversation shows each video of the note that waits for you: play it, and cite a frame, a range, a point, a box or a sound in your reply. **Open shot page** goes to the shot to approve it, and an approved shot leaves the list. On a phone, the list is a drawer at the top.
 - In the director view of the local open source Studio, cite a part of a video: press **Range** (or `R`), drag the two handles on the timeline (or use the arrow keys), press **Play range** to check it, then **Cite range** (or `C`). In the full cut, a range over several shots adds one citation for each shot. Press a sent range chip to play that part again.
@@ -29,10 +39,10 @@ rss: true
 - In the director view of the local open source Studio, each citation in your note is a chip inside the text. It acts as one character: Backspace or Delete removes it with its citation, and the arrow keys step over it. ⌘ Z or Ctrl Z brings back a chip that you removed. Press a chip above the text to see its frame.
 - Correct a note: open the **⋯** menu of your message and choose **Edit**. The note goes back in the text field under **Edit your note**; **Send** shows the correction in its place, marked "edited". The note that you were writing comes back after the edit.
 - Delete a note: **Delete** in the **⋯** menu of your message, or **Delete note** in the **⋯** menu of a thread, asks once more and then deletes it for good. A citation number is never used again in its thread.
-- Go from a shot to its people and its place. In the director view, a shot page has a link to the sheet of each character in the scene and to the place.
+- Go from a shot to its people and its place. In the director view of the local open source Studio, a shot page has a link to the sheet of each character in the scene and to the place.
 - Rename a thread: **Rename** in its **⋯** menu. Enter saves, Escape stops, and an empty name gives back the first words of the note.
 - Dictate a note. In the director view of the local open source Studio, hold Space on the picture (or hold the microphone button) and speak. Release it, and the words are in the text field with the frame that you looked at, ready to edit. Escape cancels. A short press on the button starts and stops a dictation without holding. Nothing is sent before you press **Send**. Your browser turns the speech into text: Chrome and Safari can send the sound to their maker, and the Studio asks you before the first use. Vinci stores and sends no sound. A browser without speech recognition does not show the button.
-- Add files to a note in the director view: pictures, videos and sounds, at most six. Press the paper clip under the text, paste them, or drop them on the notes. A note can have files and no text. Press a file in a sent note to open it. The files are kept in the show folder and go with an exported `.volf`.
+- Add files to a note in the director view of the local open source Studio: pictures, videos and sounds, at most six. Press the paper clip under the text, paste them, or drop them on the notes. A note can have files and no text. Press a file in a sent note to open it. The files are kept in the show folder and go with an exported `.volf`.
 - Your own agent answers your notes. In the director view of the local open source Studio, choose the agent on your computer (Claude Code, Codex, Cursor Agent or OpenCode) in the **Agent** menu beside **Send** (the default is **No agent**). It uses your own sign-in and plan. While it works, its thread says what it does and has **Stop**. If it fails, the thread shows the error with **Try again**. A reply goes to the agent that answered there last. Claude Code and Codex need a small adapter from npm first: the Studio names the package and its version, and installs it only when you press **Install**.
 - Your agent can propose a color. In the director view of the local open source Studio, write a note such as "make this warmer": the answer has a card with the change. **Preview** shows it on the clip, **Use it** puts it in the film with one press, and **Undo** takes it back. It is free, and the agent never changes the film itself.
 - Your agent can propose a new take. In the director view of the local open source Studio, write a note that a color cannot answer, such as "she must turn to the window": the answer has a card with the directions that change. **See the price** shows the exact price and the models, and nothing is spent before you press **Render for** that price. The film keeps the old take. **Compare** shows both takes at the same second, **Use in film** puts the new one in that clip, and **Undo** takes it back.
@@ -52,7 +62,7 @@ rss: true
 - **Cost report** is a table with each provider and what you spent there.
 - On the **Shot** page, a take whose file is gone says so. Before, it was a broken picture.
 - In a small window, an error beside **Approve** shows its whole text, and the top bar shows the name of your show.
-- On a phone, the timeline of the director view is longer than the screen, so you can press a short clip. Swipe it to the side; it follows the film while it plays. Before, the whole film was as wide as the screen. The subtitles below the preview also follow the voice now, as in the export.
+- On a phone, the timeline of the director view of the local open source Studio is longer than the screen, so you can press a short clip. Swipe it to the side; it follows the film while it plays. Before, the whole film was as wide as the screen. The subtitles below the preview also follow the voice now, as in the export.
 - **Use approved takes** keeps your edit. Each clip keeps its trim, fade, sound and place in the cut when it gets a new approved take, and a new approved shot goes in at its place in the story. Before, the button built the cut again and removed your edits. If a new take is too short for the trim of its clip, the clip plays without the trim and a notice says so.
 - When an agent or another tab changed the cut after you opened it, a change on the **Cut** page is refused and the page shows the new cut. Before, the change could go to the wrong clip.
 - In an export, a clip no longer changes color because the clip next to it has other color information in its file.
@@ -64,8 +74,8 @@ rss: true
 - The local open source Vinci refuses requests from websites. Before, when it ran without a bridge token, a page open in your browser could read your shows or start a render.
 - A note that you settle while an agent works on it stays settled, also when the agent marks a frame or proposes a change after that.
 - When Vinci stops, the page says so. Before, a note said "is working" with no end, and a reload lost your place in the show. The page now continues by itself when Vinci is back.
-- In the director view, a phone held sideways and a page at 200 % zoom show **Approve** without a scroll. On a phone, the message of a failed approval no longer covers **Cite** and **Range**.
-- In the director view, one frame back from the end of a shot works, a take without its file shows one clear message, and the **⋯** menus answer to Home, End and Tab.
+- In the director view of the local open source Studio, a phone held sideways and a page at 200 % zoom show **Approve** without a scroll. On a phone, the message of a failed approval no longer covers **Cite** and **Range**.
+- In the director view of the local open source Studio, one frame back from the end of a shot works, a take without its file shows one clear message, and the **⋯** menus answer to Home, End and Tab.
 
 ## Agents (MCP)
 
