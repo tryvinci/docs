@@ -11,6 +11,7 @@ rss: true
 **New features**
 - Install the local open source Studio as an app: no terminal, no Python and no Node. Download the Mac app (Apple silicon, macOS 13 or newer) or the Windows app (64-bit, Windows 10 or 11) from the [releases on GitHub](https://github.com/tryvinci/vinci/releases). Shows and **Direct** are in it. Open **Settings**, then **Connect**, and add your own provider key or sign in: the provider bills you, and the price is on the button before each run. Your work and keys stay on your computer. These first apps have no signature, so macOS and Windows warn you at the first start: the release page says what to do.
 - Connect Claude Code or Cursor to the app: **Settings**, then **Agents**, has the command to copy.
+- Version 0.3.0 has the new look of the Shows director view (see **Shows** below). If you have the Mac or Windows app, install the new version over it. Your work and keys stay.
 
 **Bug fixes in version 0.2.1**
 - **Connect** checks a new Wavespeed or ElevenLabs key before it saves it. A wrong key now gives an error, and your old key stays. Before, it said "Wavespeed is on."
@@ -18,13 +19,17 @@ rss: true
 - Safer `vinci studio`: a website that you have open cannot reach the Studio on your computer by a trick with its address. The Mac and Windows apps did not have this fault. If you open the Studio by a name of your own (for example a Tailscale name), set `VINCI_ALLOWED_HOSTS` to that name.
 - **Try again** does not pay two times for one result. If Vinci stops, or the connection breaks, after the provider took your job, the next try goes on with that job. If Vinci cannot tell, it says so before you pay again. Finding a job whose answer was lost works with Wavespeed.
 
-If you have the Mac or Windows app, install version 0.2.1 over it. Your work and keys stay.
-
 **Bug fixes in version 0.2.0**
 - **Open the sample show** works in an installed Studio. Before, it opened only from the source code.
 - **Captions burn** and **Podcast to shorts** work with each FFmpeg. Before, they failed on a Mac.
 
 ## Shows
+
+**New features**
+- The director view of the local open source Studio has a new look. A shot, the full cut and a note of its own have one layout: the picture at the left with a filmstrip, and one conversation at the right with the text field always in view. Each note is one row with its picture, its title and its state; press it to open it. On a phone the conversation has the screen, and the picture is in a drawer: press the bar at the top.
+- Cite from the picture. Right-click it (or hold it with a finger) for **Pin this point**, **Cite this frame**, **Cite a range** and the sound at that moment. The keys `C` and `R` work as before. The **Cite** and **Range** buttons are gone.
+- In the director view of the local open source Studio, **Activity** puts what needs you at the top, under **For you**, with a picture of each shot; **Working**, **Snoozed** and **Settled** wait folded at the bottom. Snooze a note for one hour, until tomorrow or until a new answer, and settle it from the row (on a phone, swipe right or left). The pencil starts a new note on the open shot. Your agent can also ask you to choose, for example between two lengths and their prices: pick an option or write your answer above the text field, and press **Submit answers**. The answer approves nothing and spends nothing.
+- The director view of the local open source Studio opens at the top of your show: a grid of seasons, then of episodes, then of shots. Each card has a picture, a name and a thin line that shows what waits for you. Go up with the breadcrumb `Show / S1 / E01` at the top. A shot card shows the shot's name and number, for example "The lighthouse" and "Shot 01 · Approved". Your show cards on the Shows page show a picture and the number of seasons, episodes or shots. Version 0.2.1 of the app and older versions cannot read a show with shot names: they show its takes as out of date. Update the app before you open such a show, and render nothing again.
 
 **Bug fixes**
 - When you give a shot another camera move, the new take follows only that move. Before, a shot with a camerawork template also asked for the move of the template, for example a push in and a walk to the side in one clip. Your takes stay as they are.
