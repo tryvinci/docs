@@ -53,27 +53,27 @@ python3 -m venv .venv && . .venv/bin/activate && make install
   <Step title="Create the show and the first character">
     Click **New show**. Give it a title, keep the medium **2D anime**, and pick **16:9**. Then add the first character: a name, one sentence about the look, and the whole character sheet. The sheet is the reference for every picture of that character, so use the same sheet for the whole show.
 
-    The first time you open **Shows**, a small guide card points at the next control. It teaches the whole path: the bible and the character sheet, one shot through the 3D **Stage**, a keyframe and a video, then the **Cut** and the export. The page around that control goes dark, so you know where to click. Follow it, or click **Skip guide**; **Guide** in the top bar or on the Shows screen opens it again anytime.
+    The first time you open **Shows**, a small guide card points at the next control. It teaches the whole path: the bible and the character sheet, one shot through the 3D **Stage**, a keyframe and a video, then the **Cut** and the export. The page around that control goes dark, so you know where to click. Follow it, or click **Skip guide**; **Guide**, in the **⋯** menu of a show or on the Shows screen, opens it again anytime.
   </Step>
   <Step title="Paste the script">
     Paste the script in the next step. Each action paragraph and each line of dialogue becomes a shot, with a framing and a length. In a 2D anime show, a line gets the camerawork **kuchipaku-hold** (a held pose, only the mouth moves) and only its speaker in the shot. Click **Create show**.
   </Step>
   <Step title="Give every character a sheet">
-    A speaker who is new in the script has no sheet yet, and the show stays invalid until it has one. Open the character in the **Bible** and add the sheet image.
+    A speaker who is new in the script has no sheet yet, and the show stays invalid until it has one. Open the character in the **Bible** (in the **⋯** menu at the top) and add the sheet image.
 
     Locations and props work the same way. Open one in the **Bible**, click **Edit** to change its name and description, and click **+ Reference** to add a picture of the place or the object. A location also gets **+ Variant** for a time of day or weather that a scene can pick. For any other field, click **Edit YAML**: Vinci saves the file only if the show stays valid.
   </Step>
   <Step title="Choose the camerawork of each shot">
-    Open a shot from the storyboard and pick a template in the **Camerawork** menu. It fills the camera, the length and the words that go to the model. For a dialogue scene:
+    Your show opens on the grid of its shots. Click a shot, then **Open editor**, and pick a template in the **Camerawork** menu. It fills the camera, the length and the words that go to the model. For a dialogue scene:
     - **two-shot-axis** on the first shot with both characters. It fixes who stands left and who stands right for the rest of the scene (the 180° line).
     - **ots-a** and **ots-b** for over-the-shoulder shots. They keep each character on their side.
     - **reaction-cu** for a short reaction close-up with no line.
     - An engine move (for example **tu-to-eyes** or **tilt-up-hero**) makes the video from the keyframe with no video model, for $0.
   </Step>
   <Step title="Check the staging with pills">
-    Until a shot has a keyframe, the storyboard and the shot page show **pills**: one flat stand-in per character, with a white dot where they look. A character keeps one color in every shot. A single that looks off screen sits beside the centre, behind its gaze.
+    Until a shot has a keyframe, its editor shows **pills**: one flat stand-in per character, with a white dot where they look. A character keeps one color in every shot. A single that looks off screen sits beside the centre, behind its gaze.
 
-    If a shot turns the characters around, the shot page says **Crosses the 180° line**. Fix it before you render. For a single, write the direction into the shot's `blocking` in the scene file, so the words go to the model too:
+    If a shot turns the characters around, the editor says **Crosses the 180° line**. Fix it before you render. For a single, write the direction into the shot's `blocking` in the scene file, so the words go to the model too:
 ```yaml
 - id: e01/s01/sh050
   duration: 2+00
@@ -84,15 +84,15 @@ python3 -m venv .venv && . .venv/bin/activate && make install
 ```
   </Step>
   <Step title="Check the timing on the e-conte sheet">
-    Click **E-conte sheet** in the storyboard header. You get a PDF with 5 cuts a page: the cut number, the picture with the camera move, the action, the dialogue and the time in seconds+frames (`2+12` is 2.5 seconds). With no sound, a subtitle must stay long enough to read: give each line about 2 seconds.
+    Click **⋯**, then **Cut**. Under **Preview files**, click **E-conte sheet**. You get a PDF with 5 cuts a page: the cut number, the picture with the camera move, the action, the dialogue and the time in seconds+frames (`2+12` is 2.5 seconds). With no sound, a subtitle must stay long enough to read: give each line about 2 seconds.
   </Step>
   <Step title="Watch the mock render">
-    Click **Mock render**. You get one video of the whole episode, every cut drawn from its pills under its camera move, with no sound and each line as a subtitle. It costs $0. Watch it once: if the cuts do not flow as pills, they will not flow as paintings either. Fix the staging and the timing now.
+    Under **Preview files**, click **Mock render**. You get one video of the whole episode, every cut drawn from its pills under its camera move, with no sound and each line as a subtitle. It costs $0. Watch it once: if the cuts do not flow as pills, they will not flow as paintings either. Fix the staging and the timing now.
   </Step>
   <Step title="Render with real models">
     Add your provider key under **Connect**, and start the studio with live spend on (`VINCI_ALLOW_LIVE_SPEND=1`). Every render shows its price first.
 
-    Render the keyframe of one shot, approve it, then render its video. Check that shot before you render the rest: the frame shape, the faces, where each character looks. Then render the other shots one by one, keyframe first.
+    Render the keyframe of one shot, approve it, then render its video. Check that shot before you render the rest: the frame shape, the faces, where each character looks. Then render the other shots one by one, keyframe first. After you approve more keyframes, **Animate approved** on the grid of shots renders all their videos, after one question about the price.
   </Step>
   <Step title="Check that the cuts match">
     Play the shots in order and look at three things: the same frame shape in every cut, the same screen direction in a scene, and the same light in a scene. Render again only the shot that breaks. If a take still fits after you change only text (a line, a length), click **Keep v1 anyway** (with that take's name) on its stale banner: with no sound, the picture does not need to change.

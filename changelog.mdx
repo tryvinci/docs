@@ -4,6 +4,40 @@ description: "Product updates and announcements"
 rss: true
 ---
 
+<Update label="December 26, 2026" description="Studio">
+
+## Open source Studio
+
+**New in version 0.5.0**
+- An episode of a show has one view now, the grid of its shots: see **Shows** below. In the Mac or Windows app, press **Update** above **Settings** in the menu at the left, then press **Restart**. Your work and keys stay. Version 0.3.0 and older do not have this button, so install version 0.5.0 by hand, over the old one.
+
+## Shows
+
+These changes are in version 0.5.0 of the local open source Studio. app.tryvinci.com gets the ones that it has too at the start of January.
+
+**New features**
+- In the local open source Studio, an episode has one view: the grid of its shots. **Storyboard** and **Shots** are gone, and the grid does their work. The last card is **Add shot**, also for a new scene, and the last card of a season is **New episode**. **Shot list from script** is in the **⋯** menu at the top. **Animate approved** and **Re-render stale** show beside **Play cut** when there is something to render, with one price for all of it. The e-conte sheet, the animatic and the mock render are on the **Cut** page, under **Preview files**. An old link to a storyboard opens the grid. On app.tryvinci.com, **Storyboard** and **Shots** stay.
+- A shot that you staged in 3D shows its layout on its card until it has a keyframe.
+- In the editor of a shot, **Use for the whole scene** gives the cast of this shot to its scene.
+
+**Bug fixes**
+- **Import show** keeps the file that you picked when your list of shows loads slowly. Before, nothing happened.
+- **Animate approved** includes each shot that you add by hand from now on, also in the sample show. Before, a video of these shots did not start from the approved keyframe.
+- The price question of **Animate approved** and **Re-render stale** keeps the renders and the price that you saw, also when a keyframe is approved while you read it. A shot that got its render in the meantime is not rendered, or paid, a second time.
+- A render in one show does not mark a shot of another show as rendering. Before, it did when both shots had the same number.
+- You cannot remove a person from a scene while a shot that takes the scene's cast has this person's words or place. Vinci names the shot. Before, the show got an error and rendered nothing.
+- The card of the Shows guide does not cover the button that it explains, also on a small phone. The guide points at the right button in an episode with no shots.
+- On a phone, the shot list of a script shows each description in full, a shot with no take has **Open editor** on its page, and the card of a shot says **Stale** when its take needs a new render.
+- You can rename a note, click into the text field and type at once. Before, most of these words were lost. The words that you type while the notes load or an agent installs stay too, and the **⋯** menu of a shot does not close by itself.
+- The page of an episode and the card of the episode show the same number of shots "to decide". Before, the page also counted the shots with no take.
+- **Re-render stale** does not make a video from a new keyframe that you rejected, or whose approval you took back. When the next video of a shot has no keyframe to start from, for example after a rejection, the shot gets a new one first. Before, some of these shots said **Stale** and had no button.
+- On Windows, no scroll bar comes under the timeline at the end of a video.
+- In the local open source Studio, two renders or uploads that start at the same moment both work. Before, one of them could fail with a server error. It failed before the provider got it, so it cost nothing.
+- In the local open source Studio on a busy Mac, a picture or a video could stop in the middle and stay black until a reload. When the Mac refuses a part of it for a moment, Vinci sends that part again now.
+- In Shows, a connection that breaks in the middle of an answer gives a message, and the page stays. Before, an error took the place of the whole Studio.
+
+</Update>
+
 <Update label="December 25, 2026" description="Studio">
 
 ## Open source Studio
