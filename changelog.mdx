@@ -8,6 +8,13 @@ rss: true
 
 ## Open source Studio
 
+**Bug fixes in version 0.5.1**
+- On the Canvas, a video node shows the name of its model. Before, it showed one letter, half under "16:9".
+- In Shows, the editor of a shot says **Stale** only when a take asks for a new render. Before, an old take kept the mark and the yellow box there for good, also after you approved a new keyframe and a new video.
+- In the Mac app and in Safari, the small picture of each video take shows the first frame of its video. Before, they were all black, so v1 and v2 looked the same.
+- Pages with many videos stay fast. Before, each video that the browser stopped in the middle kept a connection open. After some visits no video loaded any more, and the network of the whole computer was slow until you started Vinci again.
+- In the Mac app and in Safari, the **Video** and **Assets** pages show each file in its place, with the first frame of each video. Before, many were empty boxes, and a video on the **Assets** page did not play. The checkboxes on the **Assets** page show now, so you can select files there.
+
 **New in version 0.5.0**
 - An episode of a show has one view now, the grid of its shots: see **Shows** below. In the Mac or Windows app, press **Update** above **Settings** in the menu at the left, then press **Restart**. Your work and keys stay. Version 0.3.0 and older do not have this button, so install version 0.5.0 by hand, over the old one.
 
