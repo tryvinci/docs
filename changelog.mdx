@@ -8,7 +8,15 @@ rss: true
 
 ## Open source Studio
 
-**New features**
+**New in version 0.4.0**
+- The Mac and Windows apps update themselves. When a newer version is out, **Update** shows above **Settings** in the menu at the left. Press it to download the new version, then press **Restart**. Your work and keys stay. **Settings**, then **General**, shows your version and has **Check for updates**. Version 0.3.0 and older do not have this button, so install version 0.4.0 by hand, over the old one.
+- The Windows app also reaches GitHub and the providers on a new computer. Before, it trusted only the certificate authorities that Windows had stored already, and a new computer has few of them.
+- The Mac download is 40% smaller: 127 MB, not 213 MB. The app in it is the same.
+- The Studio reads a show up to 10 times faster, because it reads a file of the show again only when the file changed. After the first time, a show with 92 files takes 0.04 seconds, not 0.2, and a show with 1,100 files takes 0.2 seconds, not 2.
+- `make install` from the source code takes a third less time, and on Linux `npm` downloads 56 MB less.
+- In the menu at the left, the letters p, g and y are complete in **Explore**, **Image**, **Library** and **Settings**. Before, their lower part was cut. When you go through this menu with the keyboard, its words and icons stay in their place.
+
+**New in version 0.3.0**
 - Version 0.3.0 has the new look of the Shows director view (see **Shows** below). If you have the Mac or Windows app, install the new version over it. Your work and keys stay.
 
 **Bug fixes in version 0.3.0**
