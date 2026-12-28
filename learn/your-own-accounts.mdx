@@ -6,7 +6,7 @@ icon: "key"
 keywords: ["API key", "bring your own key", "BYOK", "sign in", "OAuth", "Wavespeed", "ElevenLabs", "Magnific", "Higgsfield", "Vinci", "voice clone", "dialogue", "image generation", "video generation", "canvas"]
 ---
 
-The **Image**, **Video** and **Canvas** pages can run models on your own provider account. For Wavespeed, you paste an API key. For Higgsfield and Magnific, you sign in with your account: no API key. The provider bills your account: Wavespeed in dollars, Higgsfield and Magnific in their own credits. This works in the free and open source Vinci studio on your computer, and in the studio on app.tryvinci.com, where a run on your account costs no Vinci credits. On app.tryvinci.com, an ElevenLabs key also gives **Shows** its character voices and spoken dialogue: see [Voices and dialogue in Shows](#voices-and-dialogue-in-shows).
+The **Image**, **Video** and **Canvas** pages can run models on your own provider account. For Wavespeed, you paste an API key. For Higgsfield and Magnific, you sign in with your account: no API key. The provider bills your account: Wavespeed in dollars, Higgsfield and Magnific in their own credits. This works in the free and open source Vinci studio on your computer, and in the studio on app.tryvinci.com, where a run on your account costs no Vinci credits. An ElevenLabs key also gives **Shows** its character voices and spoken dialogue: see [Voices and dialogue in Shows](#voices-and-dialogue-in-shows).
 
 <Columns cols={2}>
   <Card title="What you get" icon="flag-checkered">
@@ -79,13 +79,13 @@ On the sign-ins, each balance went down by the price on the button, in the provi
     1. Sign in to ElevenLabs and open the API keys page: [elevenlabs.io/app/settings/api-keys](https://elevenlabs.io/app/settings/api-keys).
     2. Create a key, and copy it at once.
 
-    On app.tryvinci.com, the key gives **Shows** its character voices, voice clones and spoken dialogue. ElevenLabs bills the key, not Vinci. A restricted key needs this access:
+    The key gives **Shows** its character voices, voice clones and spoken dialogue. ElevenLabs bills the key, not Vinci. A restricted key needs this access:
 
     | Access | Used for |
     | --- | --- |
     | Voices: read | The check on save, and the **Voice** menu. A key without it is refused on save. |
-    | Text to Speech | **Render dialogue**. The key saves without it, but each dialogue run fails. |
-    | Voices: write | **Clone from sample**. |
+    | Text to Speech | Spoken dialogue. The key saves without it, but each dialogue run fails. |
+    | Voices: write | A voice clone from a recording. |
     | User: read | The balance on the Connect card. Without it, the key works, but the card shows in red that ElevenLabs did not give the balance. |
 
     A key with no restrictions has all of this access.
@@ -214,26 +214,30 @@ With a Wavespeed key, or a Higgsfield or Magnific sign-in, the model menus also 
 
 - **Wavespeed:** the price on **Generate** is Wavespeed's price at the model's default settings. For a clip, it is the price per second times the length (HappyWan: $0.50 for 5 seconds at 720p). The studio sends only the default resolution. A few clip models bill one price per clip. For them, the price on **Generate** is higher than the bill.
 - **Higgsfield and Magnific:** a new model shows "price varies". The provider bills its own price for the run.
-- **Auto** never picks a new model. To use one, pick it in the menu. In **Shows**, pick it in the shot's model menu.
+- **Auto** never picks a new model. To use one, pick it in the menu. In **Shows**, pick it in the model menu that the shot shows with the price.
 
 ## Voices and dialogue in Shows
 
-On app.tryvinci.com, **Shows** speaks the dialogue of a shot with ElevenLabs on your key. Each character speaks in its own voice. Vinci charges 0 credits for it: ElevenLabs bills your key.
+**Shows** speaks the dialogue of a shot with ElevenLabs on your key. Each character speaks in its own voice. Vinci charges 0 credits for it: ElevenLabs bills your key. The studio on your computer and app.tryvinci.com have different pages for this, so each step names both. The videos and pictures show app.tryvinci.com.
 
 <Tip>
-  The sample show *Lamp Oil* already has voices: Mira speaks in Lily and Tomas in George, two ElevenLabs premade voices. Four of its shots have approved dialogue takes, and **Cut** plays them. Click **Open the sample show** to hear it with no key. The sample is read-only and always has its newest version. To pick other voices for it, click **Make a copy** first: the copy is your own show. An older *Lamp Oil* copy in **Your shows** stays as it was.
+  On app.tryvinci.com, the sample show *Lamp Oil* already has voices: Mira speaks in Lily and Tomas in George, two ElevenLabs premade voices. Four of its shots have approved dialogue takes, and **Cut** plays them. Click **Open the sample show** to hear it with no key. The sample is read-only and always has its newest version. To pick other voices for it, click **Make a copy** first: the copy is your own show. An older *Lamp Oil* copy in **Your shows** stays as it was.
 </Tip>
 
 <Steps>
   <Step title="Connect ElevenLabs">
-    Paste your ElevenLabs key on **Connect**, as in [Connect your account](#connect-your-account) (the **On app.tryvinci.com** tab).
+    Paste your ElevenLabs key on **Connect**, as in [Connect your account](#connect-your-account). On your computer, click **ElevenLabs** there, paste the key in **Paste key**, and click **Save ElevenLabs**. To speak a line for real, start the studio with live spend on.
 
     <Frame caption="The ElevenLabs card on Connect: the key (its last 4 characters, blurred here) and the balance in ElevenLabs credits.">
       <img src="/images/learn/elevenlabs-connect.jpg" alt="The Connect page with four cards: Wavespeed not connected, ElevenLabs with a blurred key hint and its balance in ElevenLabs credits, and Higgsfield and Magnific signed in." />
     </Frame>
   </Step>
   <Step title="Pick a voice for each character">
-    In **Shows**, open your show, and open a character on the **Bible** page. The **Linked** panel has a **Voice** menu with the voices of your ElevenLabs account. To read the list is free. Pick a voice. Dialogue takes that the character spoke in the old voice become stale.
+    In the studio on your computer, open your show, click **World**, and open a character. A character who has a line and no voice shows the **Voice** menu on its page. To change a voice, open the **⋯** menu of the panel at the right and pick **Choose a voice**.
+
+    On app.tryvinci.com, open your show in **Shows**, and open a character on the **Bible** page: the **Linked** panel has the **Voice** menu.
+
+    The menu has the voices of your ElevenLabs account. To read the list is free. Pick a voice. Dialogue takes that the character spoke in the old voice become stale.
 
     <Frame caption="The sample show Lamp Oil: Lily for Mira, then George for Tomas, from the Voice menu. Each pick adds the character's voice entry under Props · Voices. 36 seconds, no sound.">
       <video controls playsInline className="w-full aspect-video rounded-xl" src="/videos/shows-voices-walkthrough.mp4" poster="/images/learn/shows-voices-walkthrough-poster.jpg"></video>
@@ -242,23 +246,33 @@ On app.tryvinci.com, **Shows** speaks the dialogue of a shot with ElevenLabs on 
   <Step title="Or clone a voice from a recording">
     Cloning needs an ElevenLabs Starter plan or higher, because the Free plan has no instant voice clones. On the Free plan, pick a voice from the list in the step before.
 
-    Under **Voice**, click **Clone from sample**. Pick a recording (MP3, WAV, OGG or FLAC), and type a name for the voice. ElevenLabs needs at least 10 seconds of clean speech; 1 to 2 minutes is best.
+    ElevenLabs needs at least 10 seconds of clean speech; 1 to 2 minutes is best.
 
-    Tick **I have the right to use this voice, and the speaker agreed to the clone.** Nothing goes to ElevenLabs before you tick it, and the tick is for one clone only. Then click **Clone voice**. ElevenLabs makes an instant clone on your key, and the character speaks in it. The clone takes one voice slot of your ElevenLabs account, and the recording stays in the show as the voice's sample. If ElevenLabs refuses the clone, the show does not change.
+    In the studio on your computer, open the character in **World** and add the recording with the paper clip of the text field. Vinci asks **Whose voice is this?** Pick your answer, then click **Copy the voice**. Without a clear yes, Vinci makes no copy.
+
+    On app.tryvinci.com, under **Voice**, click **Clone from sample**. Pick a recording (MP3, WAV, OGG or FLAC), and type a name for the voice.
+
+    Tick **I have the right to use this voice, and the speaker agreed to the clone.** Nothing goes to ElevenLabs before you tick it, and the tick is for one clone only. Then click **Clone voice**.
+
+    ElevenLabs makes an instant clone on your key, and the character speaks in it. The clone takes one voice slot of your ElevenLabs account, and the recording stays in the show as the voice's sample. If ElevenLabs refuses the clone, the show does not change.
 
     <Frame caption="The Clone from sample form before you pick a recording. Clone voice stays off until you pick a recording and tick the consent box.">
       <img src="/images/learn/shows-clone-form.jpg" alt="The Linked panel of Tomas: the Voice menu, a Pick a recording button, the voice name, the unticked consent box, the ElevenLabs note on sample length and voice slots, and the Clone voice and Cancel buttons." />
     </Frame>
   </Step>
   <Step title="Render the dialogue on the shot page">
-    Open a shot that has dialogue lines, and click the **Video** step. Under **Dialogue**, pick the speech model, and check the price on your key:
+    Open a shot that has dialogue lines. In the studio on your computer, choose your agent beside **Send**, and send a note such as "Speak the lines of this shot". Its answer has a card: click **See the price**, pick the speech model, and click **Render for** with the price. When the words change later, the page has a **Render voice** button.
+
+    On app.tryvinci.com, click the **Video** step. Under **Dialogue**, pick the speech model, and check the price on your key:
 
     | Model | Price on your key (November 2026) | Use it for |
     | --- | --- | --- |
     | Eleven Flash v2.5 (Auto) | $0.04 per 1,000 characters | Fast, low-cost speech. Auto picks it, because it has the lower price. |
     | Eleven Multilingual v2 | $0.08 per 1,000 characters | More lifelike delivery, at two times the price. |
 
-    Click **Render dialogue**, and confirm. Nothing runs before you confirm. Each line is spoken in its speaker's voice, and the lines join into one audio take. Listen to the take, and click **Approve** to choose it for the shot. If a speaker has no voice yet, the plan stops and tells you to pick one on the speaker's bible page.
+    On app.tryvinci.com, click **Render dialogue**, and confirm.
+
+    Nothing runs before you confirm. Each line is spoken in its speaker's voice, and the lines join into one audio take. Listen to the take (on your computer, it is **New voice** below the picture), and click **Approve** to choose it for the shot. If a speaker has no voice yet, nothing renders, and Vinci tells you to pick one on the speaker's page.
 
     <Frame caption="Shot e01/s03/sh010 of Lamp Oil has two lines (67 characters). On Auto, the plan line under Render dialogue names the model and its price on your key.">
       <img src="/images/learn/shows-dialogue-model.jpg" alt="The Dialogue field of a shot: a line by Mira and a line by Tomas, the Dialogue model menu on Auto · Eleven Flash v2.5, the Render dialogue button, and the plan line Eleven Flash v2.5 · $0.003 on your key." />
@@ -268,8 +282,10 @@ On app.tryvinci.com, **Shows** speaks the dialogue of a shot with ElevenLabs on 
       <video controls playsInline className="w-full aspect-video rounded-xl" src="/videos/shows-dialogue-walkthrough.mp4" poster="/images/learn/shows-dialogue-walkthrough-poster.jpg"></video>
     </Frame>
   </Step>
-  <Step title="Play the dialogue in the cut">
-    Open **Cut**, and select the clip of the shot. In **Audio**, pick **Separate dialogue take**. The clip then plays the chosen dialogue take, from the start of the clip, in place of the take's own sound. In the show files, this is `audio: separate` on the cut clip. The export mixes the dialogue into the MP4, and **Also export OTIO and stems** also writes a dialogue WAV.
+  <Step title="Play the dialogue in the film">
+    In the studio on your computer, an approved voice is in the film when its shot is: click **Play cut** on the grid of shots to hear it. **Export film** has **Timeline and sound files** under **More**, with a dialogue WAV.
+
+    On app.tryvinci.com, open **Cut**, and select the clip of the shot. In **Audio**, pick **Separate dialogue take**. The clip then plays the chosen dialogue take, from the start of the clip, in place of the take's own sound. In the show files, this is `audio: separate` on the cut clip. The export mixes the dialogue into the MP4, and **Also export OTIO and stems** also writes a dialogue WAV.
 
     <Frame caption="Cut with Audio set to Separate dialogue take (a2): the Dialogue row shows a2 under sh010, and the cut plays it from the start of the clip. A wait before the play is cut. The speech: Mira, “What if it goes out?”; Tomas, “Then you light it again. That is the whole job.” 19 seconds, with sound.">
       <video controls playsInline className="w-full aspect-video rounded-xl" src="/videos/shows-cut-dialogue.mp4" poster="/images/learn/shows-cut-dialogue-poster.jpg"></video>
@@ -282,7 +298,7 @@ On app.tryvinci.com, **Shows** speaks the dialogue of a shot with ElevenLabs on 
   - A restricted key without voices-read access is refused on save. The Connect balance needs user-read access.
   - The studio speaks one dialogue line per request. A long dialogue fills in over several checks of the run, and the take shows when the last line is spoken.
   - A dialogue take needs every line. If one line fails, the lines before it were already spoken and billed on your ElevenLabs key, and no take is kept. The error says how many lines were billed, and for how much. Fix the cause (for example, the key has no credits left), and render the dialogue again.
-  - ElevenLabs retires its Default voices on December 31, 2026, Lily and George of the sample show among them. The sample's dialogue take keeps playing. A new render in a voice that ElevenLabs removed, or that your plan cannot use, stops before any take is kept, and the error names the character and the voice. Pick another voice on the character's bible page, for example an Infinity voice (∞) from the ElevenLabs Voice Library, then render the dialogue again. Voice Library voices need a paid ElevenLabs plan for API use.
+  - ElevenLabs retires its Default voices on December 31, 2026, Lily and George of the sample show among them. The sample's dialogue take keeps playing. A new render in a voice that ElevenLabs removed, or that your plan cannot use, stops before any take is kept, and the error names the character and the voice. Pick another voice on the character's page, for example an Infinity voice (∞) from the ElevenLabs Voice Library, then render the dialogue again. Voice Library voices need a paid ElevenLabs plan for API use.
   - Music and sound effects are not on app.tryvinci.com yet: only dialogue.
 </Note>
 
@@ -291,7 +307,7 @@ On app.tryvinci.com, **Shows** speaks the dialogue of a shot with ElevenLabs on 
 - [ ] The provider shows **Ready** or **Connected** in **Connect** (on your computer), or **On your key** or **Signed in** on its card (on app.tryvinci.com)
 - [ ] The price on **Generate** is in dollars or in the provider's credits, not in Vinci credits
 - [ ] Your provider account has money or credits for the run
-- [ ] For Shows dialogue: each speaker has a voice on its bible page
+- [ ] For Shows dialogue: each speaker has a voice on its page
 - [ ] Your Wavespeed or ElevenLabs key is not in a chat, a ticket or a shared file
 
 ## Two ways to go further

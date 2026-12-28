@@ -25,7 +25,7 @@ This is episode 1 of a small show, *Lamp Oil*: a young lighthouse keeper, Mira, 
   <video controls playsInline className="w-full aspect-video rounded-xl" src="/videos/anime-episode-example.mp4" poster="/images/learn/anime-episode-poster.jpg"></video>
 </Frame>
 
-And this is the process in the studio, from a new show to the export. It runs in demo mode, so the pictures are placeholders and nothing costs money.
+And this is the process in the studio, from a new show to the export. It runs in demo mode, so the pictures are placeholders and nothing costs money. The video shows an older version of the studio: the order of the work is the same, and the steps below name the buttons of today.
 
 <Frame caption="The steps in the Vinci studio, in demo mode ($0). 1 minute 30 seconds, no sound.">
   <video controls playsInline className="w-full aspect-video rounded-xl" src="/videos/anime-episode-walkthrough.mp4" poster="/images/learn/anime-episode-walkthrough-poster.jpg"></video>
@@ -34,7 +34,7 @@ And this is the process in the studio, from a new show to the export. It runs in
 ## What you need
 
 - The free and open source Vinci studio (the install is in step 1)
-- A short script: scene headings, action and dialogue, in Fountain or plain text
+- A short script: scene headings that start with `INT.` or `EXT.`, action and dialogue, in Fountain or plain text. The names and the words can be in any language
 - One sheet image for each character: the whole character, front view at least
 - For the real render only: a model provider key (this example uses Wavespeed) and live spend turned on
 
@@ -51,29 +51,33 @@ python3 -m venv .venv && . .venv/bin/activate && make install
     The studio opens at `http://127.0.0.1:4311`. Pick **Shows** on the left rail. Demo mode uses practice models: every render costs $0, so you can try each step before you spend.
   </Step>
   <Step title="Create the show and the first character">
-    Click **New show**. Give it a title, keep the medium **2D anime**, and pick **16:9**. Then add the first character: a name, one sentence about the look, and the whole character sheet. The sheet is the reference for every picture of that character, so use the same sheet for the whole show.
+    In the studio on your computer, **New show** is a talk with an agent: your own Claude Code, Codex, Cursor Agent or OpenCode. Press the **Series** card, say what you want to make, attach your script and the sheet of each character, and send it. The agent writes the plan, and you see it beside the talk: the characters, and every shot with its framing and length. Say what you want to change. Then press **Draw the characters**, if some have no sheet yet (for one character, the button has the name: **Draw Tomas**). The next button, **Draw the first pictures**, draws two pictures for each shot: leave it for later when you want to check the staging and the timing first, as this guide does. The same button then goes on to the finished episode: **Approve 8 pictures**, **Render 8 videos**, **Approve 8 videos** and **Play the episode**.
 
-    The first time you open **Shows**, a small guide card points at the next control. It teaches the whole path: the bible and the character sheet, one shot through the 3D **Stage**, a keyframe and a video, then the **Cut** and the export. The page around that control goes dark, so you know where to click. Follow it, or click **Skip guide**; **Guide**, in the **⋯** menu of a show or on the Shows screen, opens it again anytime.
+    On the website, and on a computer with no agent (**Set up by hand**), **New show** is a form. Give the show a title, keep the medium **2D anime**, and pick **16:9**. Then add the first character: a name, one sentence about the look, and the whole character sheet.
+
+    The sheet is the reference for every picture of that character, so use the same sheet for the whole show.
+
+    The first time you open **Shows**, a small guide card points at the next control. It teaches the whole path: **World** with the people and places of the show (on the website, the **Bible**), one shot with a keyframe and a video, then the film and the export. It waits while a new show is only a plan. The page around that control goes dark, so you know where to click. Follow it, or click **Skip guide**; **Guide**, in the **⋯** menu of a show, opens it again anytime.
   </Step>
   <Step title="Paste the script">
-    Paste the script in the next step. Each action paragraph and each line of dialogue becomes a shot, with a framing and a length. In a 2D anime show, a line gets the camerawork **kuchipaku-hold** (a held pose, only the mouth moves) and only its speaker in the shot. Click **Create show**.
+    In the talk you can paste the script or attach it as a file: the agent uses it word for word. In the form, paste it in the next step. Each action paragraph and each line of dialogue becomes a shot, with a framing and a length. A line with **(V.O.)** or **(O.S.)** beside the name is a voice from outside the picture: you hear it over the shot before it, and nobody draws its speaker. In a 2D anime show, a line gets the template **Held pose, mouth only** and only its speaker in the shot. In the form, click **Create show**.
   </Step>
   <Step title="Give every character a sheet">
-    A speaker who is new in the script has no sheet yet, and the show stays invalid until it has one. Open the character in the **Bible** (in the **⋯** menu at the top) and add the sheet image.
+    A speaker who is new in the script has no sheet yet, and nothing renders until it has one. (A narrator, or another person who is only heard, needs none.) In the talk, **Draw the characters** makes the missing sheets, or attach a picture and say who it is. In a show from the form, click **World** beside the film button and open the character. Press **Draw it**, or attach the sheet image to a note (the paper clip), send it, and press **Use it as Tomas** (with that character's name). On the website, open the character in the **Bible** and add the sheet image.
 
-    Locations and props work the same way. Open one in the **Bible**, click **Edit** to change its name and description, and click **+ Reference** to add a picture of the place or the object. A location also gets **+ Variant** for a time of day or weather that a scene can pick. For any other field, click **Edit YAML**: Vinci saves the file only if the show stays valid.
+    Locations and props work the same way. In **World**, open one and write what must be different, or write a note about someone or something new: the agent proposes it (choose your agent beside **Send**; it can say **No agent**). On the website, open one in the **Bible**, click **Edit** to change its name and description, and click **+ Reference** to add a picture of the place or the object. A location also gets **+ Variant** for a time of day or weather that a scene can pick. For any other field, click **Edit YAML**: Vinci saves the file only if the show stays valid.
   </Step>
   <Step title="Choose the camerawork of each shot">
-    Your show opens on the grid of its shots. Click a shot, then **Open editor**, and pick a template in the **Camerawork** menu. It fills the camera, the length and the words that go to the model. For a dialogue scene:
-    - **two-shot-axis** on the first shot with both characters. It fixes who stands left and who stands right for the rest of the scene (the 180° line).
-    - **ots-a** and **ots-b** for over-the-shoulder shots. They keep each character on their side.
-    - **reaction-cu** for a short reaction close-up with no line.
-    - An engine move (for example **tu-to-eyes** or **tilt-up-hero**) makes the video from the keyframe with no video model, for $0.
+    Open the grid of shots: in the studio on your computer, click the name of the show, or the episode, in the path at the top. Click a shot, open the **⋯** menu of the panel at the right and pick **Stage in 3D**. Click **Edit camera**, and pick a template in the **Move preset** menu, or click **Browse presets** to see each move. On the website, click a shot and open **Camera & move**: the same menu is there. A template fills the camera, the length and the words that go to the model. For a dialogue scene:
+    - **Two-shot that sets the axis** on the first shot with both characters. It fixes who stands left and who stands right for the rest of the scene (the 180° line).
+    - **Over the shoulder of the first character**, and **of the second character**, for the shots of a talk. They keep each character on their side.
+    - **Reaction close-up** for a short reaction close-up with no line.
+    - An engine move (for example **Track up to the eyes** or **Tilt up to the hero**) makes the video from the keyframe with no video model, for $0.
   </Step>
   <Step title="Check the staging with pills">
-    Until a shot has a keyframe, its editor shows **pills**: one flat stand-in per character, with a white dot where they look. A character keeps one color in every shot. A single that looks off screen sits beside the centre, behind its gaze.
+    Until a shot has a keyframe, its page shows **pills**: one flat stand-in per character, with a white dot where they look. A character keeps one color in every shot. A single that looks off screen sits beside the centre, behind its gaze.
 
-    If a shot turns the characters around, the editor says **Crosses the 180° line**. Fix it before you render. For a single, write the direction into the shot's `blocking` in the scene file, so the words go to the model too:
+    If a shot turns the characters around, `./scripts/vinci olf validate` says **Crosses the 180° line** ([command line](#run-this-workflow-from-the-command-line)). On the website, the page of the shot says it. Fix it before you render. For a single, write the direction into the shot's `blocking` in the scene file, so the words go to the model too:
 ```yaml
 - id: e01/s01/sh050
   duration: 2+00
@@ -84,21 +88,25 @@ python3 -m venv .venv && . .venv/bin/activate && make install
 ```
   </Step>
   <Step title="Check the timing on the e-conte sheet">
-    Click **⋯**, then **Cut**. Under **Preview files**, click **E-conte sheet**. You get a PDF with 5 cuts a page: the cut number, the picture with the camera move, the action, the dialogue and the time in seconds+frames (`2+12` is 2.5 seconds). With no sound, a subtitle must stay long enough to read: give each line about 2 seconds.
+    This step and the next one need the studio on your computer. Click **⋯** at the top, then **Export film**. Beside **E-conte sheet**, click **Make**, then **Open**. When the episode has an approved shot, these files are under **More** in the same window. You get a PDF with 5 cuts a page: the cut number, the picture with the camera move, the action, the dialogue and the time in seconds+frames (`2+12` is 2.5 seconds). With no sound, a subtitle must stay long enough to read: give each line about 2 seconds.
   </Step>
   <Step title="Watch the mock render">
-    Under **Preview files**, click **Mock render**. You get one video of the whole episode, every cut drawn from its pills under its camera move, with no sound and each line as a subtitle. It costs $0. Watch it once: if the cuts do not flow as pills, they will not flow as paintings either. Fix the staging and the timing now.
+    Beside **Mock render**, click **Make**. You get one video of the whole episode, every cut drawn from its pills under its camera move, with no sound and each line as a subtitle. It costs $0. Watch it once: if the cuts do not flow as pills, they will not flow as paintings either. Fix the staging and the timing now.
   </Step>
   <Step title="Render with real models">
     Add your provider key under **Connect**, and start the studio with live spend on (`VINCI_ALLOW_LIVE_SPEND=1`). Every render shows its price first.
 
-    Render the keyframe of one shot, approve it, then render its video. Check that shot before you render the rest: the frame shape, the faces, where each character looks. Then render the other shots one by one, keyframe first. After you approve more keyframes, **Animate approved** on the grid of shots renders all their videos, after one question about the price.
+    Open one shot. The button below its picture is the next step, with its price: **Draw keyframe**, then **Render video**. A paid render asks one more time, with **Render for** and the price. To approve what you see, press `Enter`, or pick **Approve** in the **⋯** menu of the panel at the right: first the keyframe, then the video. On the website, the same two renders are in the **Keyframe** and **Video** steps of the shot. Check that shot before you render the rest: the frame shape, the faces, where each character looks. Then render the other shots one by one, keyframe first. When you like all pictures of an episode, **Approve 8 pictures** on the grid of shots approves the ones that you have not decided about, and **Render 8 videos** makes their videos after one question about the price (each button has the number of your shots). On the website, approve each keyframe in its shot, then click **Animate approved**.
   </Step>
   <Step title="Check that the cuts match">
-    Play the shots in order and look at three things: the same frame shape in every cut, the same screen direction in a scene, and the same light in a scene. Render again only the shot that breaks. If a take still fits after you change only text (a line, a length), click **Keep v1 anyway** (with that take's name) on its stale banner: with no sound, the picture does not need to change.
+    Play the shots in order and look at three things: the same frame shape in every cut, the same screen direction in a scene, and the same light in a scene. Render again only the shot that breaks. If a take still fits after you change only text (a line, a length), click **Keep v1** (with that take's name) in the line that says it is stale; on the website, it is **Keep v1 anyway**. With no sound, the picture does not need to change.
   </Step>
   <Step title="Cut and export with no sound">
-    Open **Cut** and click **Use approved takes**. In the export panel, keep **Burn-in subtitles** on, turn **Sound** off and click **Export episode**. The file has no audio stream, and each subtitle names its speaker (`Mira: You kept the key?`). On app.tryvinci.com an export takes a few minutes: the button shows its step and the time, such as **Rendering… 2:41**. You can leave the page or reload it; when you come back, **Cut** goes on waiting and shows the files. If you reload in the first seconds after the click, click **Export episode** again with the same settings: it joins the export that is already running.
+    In the Studio on your computer, each approved shot is in the film already. Click **Play cut** to see it. To change it, choose your agent beside **Send** and write a note, such as "Start two seconds later" or "A soft fade before the last shot": the agent answers with a new film that you can play with **Preview** and keep with **Use it**. Then click **Export film**, keep **Subtitles in the picture** on, turn **Sound** off and click **Export film** again. When the film is ready, click **Save**.
+
+    On app.tryvinci.com, open **Cut** and click **Use approved takes**. In the export panel, keep **Burn-in subtitles** on, turn **Sound** off and click **Export episode**.
+
+    The file has no audio stream, and each subtitle names its speaker (`Mira: You kept the key?`). On app.tryvinci.com an export takes a few minutes: the button shows its step and the time, such as **Rendering… 2:41**. You can leave the page or reload it; when you come back, **Cut** goes on waiting and shows the files. If you reload in the first seconds after the click, click **Export episode** again with the same settings: it joins the export that is already running.
   </Step>
 </Steps>
 
