@@ -8,6 +8,101 @@ rss: true
 
 ## Open source Studio
 
+**New in version 0.6.0**
+- You make a show by talking with your own agent now, from one sentence to the film: see **Shows** below. In the Mac or Windows app, press **Update** above **Settings** in the menu at the left, then press **Restart**. Your work and keys stay. Version 0.3.0 and older do not have this button, so install version 0.6.0 by hand, over the old one.
+
+**Improvements**
+- One search finds every page: press the magnifier in the top bar, or Ctrl+K (⌘K on a Mac). **All tools** is gone, because it had the same list.
+- On a phone, a long project name does not push the buttons of the top bar to a second row.
+
+## Shows
+
+These changes are in version 0.6.0 of the local open source Studio. On app.tryvinci.com, the form of **New show**, **Bible**, **Cut** and the shot editor stay for now.
+
+**New features**
+- **A new show starts as a talk.** Say what you want to make, and attach a script or pictures. Your own agent (Claude Code, Codex, Cursor Agent or OpenCode) writes the plan beside the talk: the characters, the places and each shot. To change the plan, say it. One button has the next step, and shows the price of each step that makes something: for example **Draw the characters and things**, **Draw the first pictures**, **Approve 8 pictures**, **Render 8 videos** and **Approve 8 videos**. At the end it plays the film. With more than one film, the button names the film. The page of each film has this button too. It approves only what you see: a movie goes scene by scene, and a shot with an open note waits for its change. With no agent on the computer, **Set up by hand** opens the form.
+- **Your product is in the pictures.** Attach a photo of a product when you start an ad. Each shot that shows it gets the photo, with its label and logo. The plan has a row **Things**.
+- **Ad campaign, Movie or Series.** Choose a card when you start a show, or let the agent choose. An ad campaign has films with names, a movie has scenes, and a series has seasons and episodes. You can change it later with a sentence, such as "make it a movie".
+- **World** has the people, places, things and the look of a show in one place, in place of **Bible** and the page of issues. Open a card to see its pictures, its words and the shots that use it, and write what must be different. A new look comes in two steps: first one new picture for a small price, then the shots. **Draw** makes the pictures that are missing. Ask for someone new, give a picture of your own, or give a recording for a voice.
+- **Your agent changes the film.** Write a note such as "Start two seconds later" or "Slow piano under the end". The answer has a card with each change and the new length: **Preview** plays the new film, **Use it** keeps it, and **Undo** brings the old film back. New music or a sound effect shows its price first. This takes the place of the **Cut** editor.
+- **Export film** is on the page of the film and in the **⋯** menu. Choose the film, a tall copy, subtitles in the picture and sound. The window says what is missing before you start, and keeps the files of the last export to play or save. The e-conte sheet, the animatic and the mock render are there too, under **More**.
+- **New thread** (the pen in **Activity**) asks in which show, then opens a thread about the whole show. Shift and a click takes the open show. The keys are Ctrl+Shift+O, and Ctrl+Alt+N for a new show (on a Mac, ⌘ in place of Ctrl). A browser can keep some of these keys for itself.
+- **Scripts in every language.** Paste a script in Hindi, Japanese, Arabic, Russian or another language. Vinci finds who speaks, the places and the shots. Names can be in each alphabet, in the forms too. The scene headings must start with INT. or EXT.
+- **Narrators and voices from another room.** A line with **(V.O.)** or **(O.S.)** in a script is heard over the shot beside it, and nobody in the picture moves the mouth for it. When it does not fit there, it gets a shot that does not show the speaker. A person who is only heard needs no picture. Before, each of these lines got a picture and a video of its speaker, and you paid for them.
+
+**Improvements**
+- **A shot has one page.** Look at the picture, approve it, and press the one next step, which shows its price: **Draw keyframe**, **Render video**, **Render again** or **Render voice**. For all other changes, write a note: your agent proposes the next picture, video or voice, also for a shot that has no picture yet. **Stage in 3D** is in the **⋯** menu. The old shot editor is gone.
+- **Approve** puts the shot in the film, at its place in the story. For shots that you approved before, the page of the film has **Put them in the film**.
+- Another length or other words of a shot do not change the film before you put the new take in it.
+- A link in an answer of your agent opens the shot or the page that it names.
+- The export window names the shots with a line that has no voice yet.
+- World says how many shots a new picture marks as out of date, before you draw it.
+- Tried a new look and changed your mind? One press gives new shots the old look again, for $0, and one press brings the new one back. **Undo all** puts the old shots back in the film.
+- Ask your agent for another look of a person, a place or a thing before the first pictures: see the new picture first, then use it.
+- Your agent looks at the pictures of World, and compares a shot with them.
+- A line in a script can say how it looks and how long it stays: `[CU 50mm 3s] You are late.` Or say it to your agent, for example "stay on her face for 4 seconds".
+- What a person does while they speak is in the picture and in the video, for example `(alone on the wet bench)` below the name. Before, only short words such as `(whisper)` were in it.
+- Say "forget the short version", and your agent takes a film of which nothing is drawn out of the plan.
+- No agent on your computer? Each message field in a show says so, and gives you a prompt to copy.
+- A show with no approved picture has its newest picture on its card.
+- **Activity** is an icon in the top bar, with the number of notes that need you. On a phone, the list of shows has one row at the top.
+- On a phone, a press on **Draw** opens the plan, so you see the pictures come.
+- A tall or a square show has cards in its own frame. Before, the grid cut the pictures to a wide frame.
+- Pages of a show follow its files, so **Reload** is gone from the menu. **All shows** in the **⋯** menu, or **Shows** in the menu at the left, goes back to your list.
+- When a picture of a character, a place or a thing is lost, Vinci looks for a copy in the show and in the files that it made, and puts it back. If it finds none, World shows an amber dot. Then you can ask your agent to look in your other shows, or give a picture.
+
+**Bug fixes**
+- **Approve** changes the film. Before, the film kept the old take, or had none, until you pressed **Use approved takes**.
+- A film with a fade in the middle can be exported. Before, the export said "Internal Server Error" when a fade came after a hard cut.
+- With videos of the free test model, a film with a fade keeps all its clips in the exported file. Before, the clip after the fade was missing.
+- An export of a film with a lost file names the shot. Before, it said "Internal Server Error".
+- When a provider refuses or stops a render, the page gives the reason. Before, it said "Internal Server Error", and one such render stopped all renders of a batch.
+- A page that you load again during a slow render shows that the render runs. Before, it offered the same paid render again.
+- On a slow computer, a double click is one press. Before, the second press could come late and approve a take, or press the button that pays.
+- When Vinci gets no full answer to a render from a note, it does not offer the render again with "Nothing is spent yet". Before, you could pay two times.
+- A character that no shot shows can wait for its picture. Before, it stopped every render of the show.
+- When your agent adds a person to another film or episode, the page of a finished one offers to draw them first. Before, its button for the videos was gone, and the page gave no reason.
+- A script import does not send the words "from the episode script" to the picture model. Before, each new character and place of a script had them in its description.
+- A script that starts with `FADE IN:` does not get a shot for these words.
+- MONTAGE, INTERCUT, BACK TO SCENE and THE END in a script are no shots. Before, you paid for pictures of these words.
+- A sentence of one word inside a paragraph, such as "Nothing.", is no shot of its own. Before, you paid for its picture.
+- Two shots no longer have the same name on their cards when both start with the same person, as in "Anju, Basheer and Dev stand at the stop."
+- A person of a script is in each scene that names them, also when they speak only in another scene.
+- After a new export, **Play** shows the new film in Chrome. Before, it could show the old one.
+- **Play cut** starts the film, also on a phone. Before, the film waited for a second press, and on a phone it was behind a closed bar.
+- A table in an answer of an agent is a clear list. Before, it was raw text with bars.
+- The answers of a half answered question stay after a reload.
+- In a question of an agent, a choice and your own words go together, such as "On the sign" and the name of your shop. Before, the words took the choice away.
+- A note that came in this moment opens from **Activity**. Before, the page could say "That note was deleted."
+- When an agent proposes a new look and a new picture for one shot, you can use both, one after the other. Before, the second card had no button after you used the first.
+- After an update of Vinci, your agent knows its new tools in an older talk too. Before, it said that it cannot do it, until you started a new talk.
+- Two windows that draw the same film at the same time pay once for each picture. Before, both could pay.
+- A long answer of an agent with a Windows path in it is saved. Before, it was lost.
+- A long thread opens at its newest words, with the buttons of a proposal. Before, it opened at its start.
+- The address of a show opens it, also when the show is in another project. Before, the page said that the show is not there.
+- A script with some thousand shots is ready in about half a minute. Before, it took minutes.
+- On Windows, the menu of a note stays in the window.
+- In the Mac app, a suggested next note of three lines or more is whole. Before, its last line was cut, or lay under **Tab**.
+- A question with many options leaves room for the text field, also on a phone. On a phone held sideways, the field comes back when you answer or fold the question.
+- A note that you send in the first moment after the page loads gets its answer. Before, its agent did not start.
+- The notes of a show load also at the moment when a new look starts to render. Before, they could fail for a moment.
+- A file that you add to a note goes on to upload when you open another page. Before, it was lost, with no message.
+- A change in the app keeps the line ends of a file that you edit on Windows.
+- **Subtitles in the picture** are right in Hindi, Bengali, Tamil, Thai, Arabic, Hebrew, Japanese, Chinese, Korean and ten more alphabets. Before, they were empty boxes, and Arabic had loose letters in the wrong order. The e-conte sheet had the same fault. On Linux, install the Noto fonts first (`fonts-noto-core` and `fonts-noto-cjk`).
+- An accent that is a sign of its own, as in Yoruba, Igbo or a name from a file on a Mac, is above its letter in the subtitles. Before, it was too high and at the right. The narrow space of French is no longer a box.
+- What JOSÉ, MAN #1 or MIRA (into phone) says is a line with a voice and a subtitle. Before, a script gave a silent shot for it.
+- Each person of a script is only in their own scenes. Before, "The runner" was in every scene with the word "the", and Guard 1 was in the scenes of Guard 2, also in the pictures.
+- `INT. KITCHEN` is a place of its own. Before, it was the "Kitchen garden" when the show had one.
+- Names are whole on cards and in titles. Before, signs above and below the letters were cut off, so "Ấn" was "Ân".
+- A talk goes on to the newest message, except when you scrolled up to read. Before, an answer could stay below the text field.
+- When the folder of an open show is gone, the page says so. Before, it said that Vinci does not answer.
+
+</Update>
+
+<Update label="December 28, 2026" description="Studio">
+
+## Open source Studio
+
 **Improvements in version 0.5.2**
 - In Shows, the **Activity** panel opens with your first note, and stays open. Until then it is closed, so your shots have the whole window. Before, an empty panel took a quarter of it. **Activity** at the top opens the panel at any time.
 
