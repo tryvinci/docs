@@ -4,6 +4,40 @@ description: "Product updates and announcements"
 rss: true
 ---
 
+<Update label="January 1, 2027" description="Studio">
+
+## Open source Studio
+
+**New in version 0.8.0**
+- Your Studio opens on your phone, you can quote the words of your agent, and your agent does the rest of the app for you: see below. In the Mac or Windows app, press **Update** above **Settings** in the menu at the left, then press **Restart**. Your work and keys stay. Version 0.3.0 and older do not have this button, so install version 0.8.0 by hand, over the old one.
+
+**New features**
+- **Your Studio on your phone.** Open **Settings**, then **Phone**, turn on **Open on my phone**, and point the camera of your phone at the code. It opens your shows: you have the same talks, films and agents there. The code lets in one device, and you can remove it at any time. Your computer must be on, with Vinci open. In the same network the connection is not encrypted, so use it only in a network that you trust. When Vinci on your computer updates, the page on your phone changes to the new version by itself. If the firewall of your computer asks about **Python**, press **Allow**: that is Vinci.
+- **Away from home, with Tailscale.** When your computer and your phone have [Tailscale](https://tailscale.com) with the same account, choose **Tailscale** on that page and press **Set up HTTPS**. The connection is encrypted, it works everywhere, and you can dictate to your agent on your phone.
+
+**Bug fixes**
+- `vinci studio --lan` opened your Studio to your whole network with no password. It asks for a one-time code now, at port 4313.
+- At a network address without HTTPS, the **Copy** buttons and adding a file did not work.
+
+## Shows
+
+These changes are in version 0.8.0 of the local open source Studio. app.tryvinci.com does not have them yet.
+
+**New features**
+- **Answer exact words of your agent.** Select words in its answer and press **Quote**. Write a comment on them, or leave it empty. You can quote several places in one message, and your agent reads each comment with its quote. A press on a sent quote goes back to the words.
+- **Your agent does the rest of the app for you.** Ask it to export the film or the whole show, and it gives you a link to save it. It can make a poster or another picture that is no shot, plan a page of the **Canvas**, install a skill, give a character another voice from your ElevenLabs account, and say what you spent.
+- **Connect a provider in the talk.** When your agent needs a provider, a card asks for your key or your sign-in, and the work goes on after it. Your agent does not see the key.
+- **Your agent deletes nothing by itself.** It shows you what goes, and only your press on **Delete** takes it out, also with a budget and with **Go on without me**.
+- **Links to press.** For a step that only you can do, your agent gives you a link to the right page. That page has **Back to the talk** at the top.
+- **Choose the model of your agent.** The button below the message field shows the model that works in this talk. Press it to choose another model or effort of your own plan, for example a fast one for small changes. Each talk keeps its own, and a new talk starts with your last choice.
+
+**Improvements**
+- On a phone, a talk has more room: no frame around it, its title in the top bar, lower bars, and a message field that is one row until you write in it. It shows only the pictures and videos that it made. Press the name of your show in the top bar to see the whole project.
+
+**Bug fixes**
+- When only **fal** was connected, a picture of a shot with a character came from a model that only enlarges a picture. Vinci chooses a model that draws now. The price of such a picture is $0.15 in place of $0.08.
+</Update>
+
 <Update label="December 30, 2026" description="Studio">
 
 ## Open source Studio
